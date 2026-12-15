@@ -15,8 +15,8 @@ public class HelloApplication extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("main-view.fxml"));
 
         Rectangle2D pantalla = Screen.getPrimary().getVisualBounds();
-        double ancho = Math.min(1180, pantalla.getWidth() * 0.94);
-        double alto = Math.min(720, pantalla.getHeight() * 0.92);
+        double ancho = Math.min(1300, pantalla.getWidth() * 0.94);
+        double alto = Math.min(900, pantalla.getHeight() * 0.92);
 
         Scene scene = new Scene(fxmlLoader.load(), ancho, alto);
         scene.getStylesheets().add(HelloApplication.class.getResource("estilos.css").toExternalForm());
