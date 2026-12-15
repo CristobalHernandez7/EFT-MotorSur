@@ -1,7 +1,7 @@
 package com.example.motorsureft.controller;
 
-import com.example.prueba_etf.model.*;
-import com.example.prueba_etf.repository.TallerRepository;
+import com.example.motorsureft.model.*;
+import com.example.motorsureft.repository.TallerRepository;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;

@@ -1,8 +1,8 @@
 package com.example.motorsureft.controller;
 
-import com.example.prueba_etf.model.EstadoVehiculo;
-import com.example.prueba_etf.model.Vehiculo;
-import com.example.prueba_etf.repository.TallerRepository;
+import com.example.motorsureft.model.EstadoVehiculo;
+import com.example.motorsureft.model.Vehiculo;
+import com.example.motorsureft.repository.TallerRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;

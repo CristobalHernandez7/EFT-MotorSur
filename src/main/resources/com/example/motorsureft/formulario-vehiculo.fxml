@@ -6,7 +6,7 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.prueba_etf.controller.FormularioVehiculoController"
+            fx:controller="com.example.motorsureft.controller.FormularioVehiculoController"
             fitToWidth="true"
             hbarPolicy="NEVER"
             styleClass="root">
