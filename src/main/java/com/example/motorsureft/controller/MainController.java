@@ -204,40 +204,65 @@ public class MainController {
         abrirFormularioModal(seleccionado);
     }
 
+
     private void abrirFormularioModal(Vehiculo vehiculoEditar) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/prueba_etf/formulario-vehiculo.fxml"));
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/example/motorsureft/formulario-vehiculo.fxml"
+                    )
+            );
+
             Parent root = loader.load();
 
             FormularioVehiculoController controller = loader.getController();
             controller.inicializarDatos(repository, vehiculoEditar);
 
             Stage stage = new Stage();
-            stage.setTitle(vehiculoEditar == null ? "Registrar Vehículo — MotorSur" : "Editar Vehículo — MotorSur");
+            stage.setTitle(
+                    vehiculoEditar == null
+                            ? "Registrar Vehículo — MotorSur"
+                            : "Editar Vehículo — MotorSur"
+            );
+
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(tablaVehiculos.getScene().getWindow());
 
             Rectangle2D pantalla = Screen.getPrimary().getVisualBounds();
+
             double anchoModal = Math.min(780, pantalla.getWidth() * 0.92);
             double altoModal = Math.min(640, pantalla.getHeight() * 0.88);
 
             Scene scene = new Scene(root, anchoModal, altoModal);
-            scene.getStylesheets().add(getClass().getResource("/com/example/prueba_etf/estilos.css").toExternalForm());
+
+            var css = getClass().getResource(
+                    "/com/example/motorsureft/estilos.css"
+            );
+
+            if (css != null) {
+                scene.getStylesheets().add(css.toExternalForm());
+            }
+
             stage.setScene(scene);
             stage.setResizable(true);
             stage.showAndWait();
 
             if (controller.isGuardadoExitoso()) {
                 cargarDatosDesdeBD();
-                lblMensajeEstado.setText(vehiculoEditar == null
-                        ? "Vehículo registrado correctamente."
-                        : "Vehículo actualizado correctamente.");
+
+                lblMensajeEstado.setText(
+                        vehiculoEditar == null
+                                ? "Vehículo registrado correctamente."
+                                : "Vehículo actualizado correctamente."
+                );
             }
+
         } catch (Exception e) {
             e.printStackTrace();
             mostrarError("Error al abrir formulario", e.getMessage());
         }
     }
+
 
     @FXML
     private void onAvanzarEstado() {
